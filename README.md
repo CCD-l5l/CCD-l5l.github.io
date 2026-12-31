@@ -1,6 +1,6 @@
 普通用户
 --
-# CCD-l5l.github.io/普通用户/Ordinary_user.html
+https://CCD-l5l.github.io/普通用户/Ordinary_user.html
 --
 管理员
 --
