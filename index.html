@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#05070d">
+<title>地图编辑器 · 地下山城拉力赛</title>
+<link rel="stylesheet" href="css/editor.css">
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<!-- ================= 顶部工具栏 ================= -->
+<div id="topbar">
+  <button id="btnSelect" class="tb on">☝ 选择</button>
+  <button id="btnHand" class="tb">🖐 手掌</button>
+  <button id="btnAdd" class="tb primary">＋ 方块</button>
+  <button id="btnSpawn" class="tb cyan">⚑ 出生点</button>
+  <button id="btnUndo" class="tb">撤销</button>
+  <button id="btnRedo" class="tb">重做</button>
+  <button id="btnSnap" class="tb on">吸附:开</button>
+  <button id="btnView" class="tb">视角</button>
+  <button id="btnNew" class="tb">新建</button>
+  <button id="btnImport" class="tb">打开JS</button>
+  <button id="btnImportAll" class="tb">导入 JS</button>
+  <button id="btnExport" class="tb gold">导出 JS</button>
+  <button id="btnHelp" class="tb">?</button>
+  <input id="fileInput" type="file" accept=".js,text/javascript,application/javascript" hidden>
+  <input id="fileInputAll" type="file" accept=".js,text/javascript,application/javascript" multiple hidden>
+</div>
+
+<!-- ================= 导入 JS 解析结果面板 ================= -->
+<div id="importPanel" class="hidden">
+  <div class="ip-card">
+    <div class="ip-head">
+      <b id="ipTitle">导入 JS · 解析结果</b>
+      <button id="btnImportClose" class="ip-close">✕</button>
+    </div>
+    <div id="ipPreviewBar" class="ip-preview-bar hidden">
+      <span id="ipPreviewInfo"></span>
+      <button id="btnPreviewExit" class="ip-btn">退出预览</button>
+    </div>
+    <div id="importList"></div>
+  </div>
+</div>
+
+<!-- ================= 地图名 ================= -->
+<div id="nameBar">
+  <span>地图名</span>
+  <input id="mapName" type="text" maxlength="24" placeholder="我的赛道" value="我的赛道">
+</div>
+
+<!-- ================= 属性面板 ================= -->
+<div id="inspector">
+  <div id="inspBody"></div>
+</div>
+
+<!-- ================= 底部提示 ================= -->
+<div id="hint">单指拖空白 = 转视角 · 双指 = 缩放/平移 · 拖箭头 = 移动 · 红环 = 上下俯仰 · 黄环 = 水平转向 · 蓝环 = 翻滚 · 拖橙块 = 缩放</div>
+
+<!-- ================= 帮助 ================= -->
+<div id="help" class="hidden">
+  <div class="help-card">
+    <h3>编辑器怎么用</h3>
+    <ul>
+      <li><b>选中：</b>点一下方块即可选中，出现红(X)/绿(Y)/蓝(Z)箭头、红/黄/蓝三个旋转环、橙色缩放手柄。</li>
+      <li><b>移动：</b>拖箭头沿单轴移动；直接按住方块拖动可在水平面自由移动。</li>
+      <li><b>旋转（三轴）：</b>拖<b>黄环</b> = 水平转向（绕 Y 轴）；拖<b>红环</b> = 上下俯仰（绕 X 轴，方块能抬头/低头）；拖<b>蓝环</b> = 左右翻滚（绕 Z 轴）。
+          也可以点选环后拖动，或用右侧面板的「朝向 Y / 俯仰 X / 翻滚 Z」的 − / ＋ 与滑条精确调角度（吸附开启时 15° 一档）。</li>
+      <li><b>缩放：</b>拖橙色角块改宽/深；高、宽、深也可用右侧面板 − / ＋ 微调。</li>
+      <li><b>选择 / 手掌模式：</b>顶部「☝ 选择」是默认编辑模式；点「🖐 手掌」进入手掌模式——只能单指拖动平移画面（双指缩放），点方块、手柄、出生点都不会选中或移动任何东西。要编辑必须先切回「☝ 选择」。</li>
+      <li><b>导入 JS：</b>点顶部「导入 JS」（可一次选多个 .js 文件），会自动解析文件里所有地图并列成清单；点「预览」即可在 3D 场景里查看这张地图的模型，点「载入编辑」才真正导入到编辑器里修改。</li>
+      <li><b>添加方块：</b>点顶部「＋ 方块」，新方块出现在当前视角中心。</li>
+      <li><b>出生点：</b>点顶部「⚑ 出生点」放在视角中心；可拖动它、用面板调朝向。<b>没有出生点时不能导出。</b></li>
+      <li><b>导出：</b>点「导出 JS」下载 .js 地图文件；回到游戏主菜单点「导入地图」→「导入地图文件」选中它即可游玩。</li>
+      <li><b>撤销/重做：</b>顶部按钮；草稿会自动保存在浏览器里。</li>
+    </ul>
+    <button id="btnHelpClose" class="tb primary">知道了</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="js/three.min.js"></script>
+<script src="js/editor.js"></script>
+</body>
+</html>

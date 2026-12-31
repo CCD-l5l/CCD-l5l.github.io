@@ -1,0 +1,236 @@
+/* =========================================================
+   地图编辑器 · 样式 editor.css（手机横竖屏 + 电脑通用）
+   ========================================================= */
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html,body{
+  margin:0; padding:0; width:100%; height:100%; overflow:hidden;
+  background:#070b14; color:#e8eefc;
+  font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  user-select:none; -webkit-user-select:none;
+}
+#gl{
+  position:fixed; inset:0; width:100%; height:100%; display:block;
+  touch-action:none; outline:none;
+}
+
+/* ================= 顶部工具栏 ================= */
+#topbar{
+  position:fixed; left:0; right:0; top:0; z-index:20;
+  display:flex; align-items:center; gap:6px;
+  padding:8px 10px; padding-top:calc(8px + env(safe-area-inset-top, 0px));
+  background:linear-gradient(180deg, rgba(7,11,20,.94), rgba(7,11,20,.72));
+  border-bottom:1px solid rgba(255,255,255,.08);
+  overflow-x:auto; overflow-y:hidden; white-space:nowrap;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+#topbar::-webkit-scrollbar{ display:none; }
+.tb{
+  flex:0 0 auto; height:38px; padding:0 13px; border-radius:10px;
+  border:1px solid rgba(255,255,255,.16);
+  background:rgba(255,255,255,.07); color:#e8eefc;
+  font-size:14px; font-weight:600; letter-spacing:.5px; cursor:pointer;
+  font-family:inherit;
+}
+.tb:active{ transform:scale(.96); background:rgba(255,255,255,.16); }
+.tb.primary{ background:linear-gradient(180deg,#3b8dff,#1f63e0); border-color:#6aa6ff; color:#fff; }
+.tb.cyan{ background:rgba(62,232,255,.14); border-color:rgba(62,232,255,.6); color:#7fe9ff; }
+.tb.gold{ background:linear-gradient(180deg,#ffd35c,#ffab1f); border-color:#ffe08a; color:#1b1402; font-weight:800; }
+.tb.on{ background:rgba(109,242,164,.16); border-color:rgba(109,242,164,.65); color:#9dffc6; }
+.tb.flash{ animation:flashBtn .5s ease 2; }
+@keyframes flashBtn{ 0%,100%{ box-shadow:0 0 0 rgba(255,80,100,0); } 50%{ box-shadow:0 0 0 4px rgba(255,80,100,.75); } }
+
+/* ================= 地图名 ================= */
+#nameBar{
+  position:fixed; left:10px; top:64px; z-index:19;
+  display:flex; align-items:center; gap:6px;
+  padding:4px 8px; border-radius:10px;
+  background:rgba(10,16,30,.78); border:1px solid rgba(255,255,255,.1);
+  font-size:12px; color:#9fb3d4;
+}
+#nameBar input{
+  width:132px; height:26px; border:none; outline:none; border-radius:6px;
+  background:rgba(255,255,255,.08); color:#fff; font-size:13px; padding:0 8px;
+  font-family:inherit;
+}
+
+/* ================= 属性面板 ================= */
+#inspector{
+  position:fixed; right:10px; top:64px; z-index:19;
+  width:236px; max-height:calc(100% - 78px); overflow-y:auto;
+  padding:10px 10px 12px; border-radius:14px;
+  background:rgba(10,16,30,.86); border:1px solid rgba(255,255,255,.12);
+  backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+  -webkit-overflow-scrolling:touch;
+}
+.insp-title{
+  font-size:13px; font-weight:700; color:#7fe9ff; letter-spacing:1px;
+  margin:0 0 8px; padding-bottom:6px; border-bottom:1px solid rgba(255,255,255,.1);
+}
+.insp-empty{ font-size:12px; color:#8fa3c4; line-height:1.7; }
+.row{
+  display:flex; align-items:center; gap:6px; margin-bottom:6px;
+}
+.row .k{ width:40px; font-size:12px; color:#9fb3d4; flex:0 0 auto; }
+.row button{
+  width:34px; height:32px; border-radius:8px; border:1px solid rgba(255,255,255,.16);
+  background:rgba(255,255,255,.08); color:#fff; font-size:18px; line-height:1; cursor:pointer;
+  font-family:inherit;
+}
+.row button:active{ background:rgba(62,232,255,.3); }
+.row b{
+  flex:1; text-align:center; font-size:13px; font-weight:600; color:#fff;
+  background:rgba(255,255,255,.05); border-radius:7px; padding:6px 0;
+}
+.row input[type=range]{ width:100%; accent-color:#3ee8ff; height:24px; margin:0 0 6px; }
+.palette{ display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 8px; }
+.palette i{
+  width:24px; height:24px; border-radius:6px; cursor:pointer;
+  border:2px solid rgba(255,255,255,.18);
+}
+.palette i.on{ border-color:#fff; box-shadow:0 0 0 2px #3ee8ff; }
+.acts{ display:flex; gap:6px; margin-top:8px; }
+.acts button{
+  flex:1; height:36px; border-radius:9px; font-size:13px; font-weight:700; cursor:pointer;
+  border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.08); color:#e8eefc;
+  font-family:inherit;
+}
+.acts button.danger{ background:rgba(255,80,100,.16); border-color:rgba(255,80,100,.5); color:#ff9aa8; }
+.acts button.good{ background:rgba(62,232,255,.14); border-color:rgba(62,232,255,.55); color:#7fe9ff; }
+.acts button:active{ transform:scale(.97); }
+.insp-tip{ font-size:11px; color:#7d90b0; line-height:1.6; margin:4px 0 0; }
+
+/* ================= 底部提示 ================= */
+#hint{
+  position:fixed; left:10px; bottom:8px; z-index:18;
+  max-width:calc(100% - 270px);
+  padding:5px 10px; border-radius:8px;
+  background:rgba(8,12,22,.62); color:#8fa3c4; font-size:11px; line-height:1.5;
+  pointer-events:none;
+}
+
+/* ================= 帮助 ================= */
+#help{
+  position:fixed; inset:0; z-index:40;
+  display:flex; align-items:center; justify-content:center;
+  background:rgba(3,6,12,.78); padding:14px;
+}
+#help.hidden{ display:none; }
+.help-card{
+  width:min(520px,94vw); max-height:88vh; overflow-y:auto;
+  background:rgba(12,19,34,.97); border:1px solid rgba(255,255,255,.14);
+  border-radius:16px; padding:16px 18px;
+}
+.help-card h3{ margin:0 0 8px; font-size:18px; color:#fff; }
+.help-card ul{ margin:0 0 12px; padding-left:18px; }
+.help-card li{ font-size:13px; line-height:1.75; color:#c6d3ea; margin-bottom:4px; }
+.help-card li b{ color:#7fe9ff; }
+.help-card button{ width:100%; height:40px; }
+
+/* ================= 提示 toast ================= */
+#toast{
+  position:fixed; left:50%; top:72px; z-index:50;
+  transform:translate(-50%,-12px); opacity:0; pointer-events:none;
+  max-width:88vw; padding:10px 18px; border-radius:12px;
+  background:rgba(14,22,40,.96); border:1px solid rgba(62,232,255,.5);
+  color:#e8f6ff; font-size:14px; font-weight:600; text-align:center; line-height:1.5;
+  transition:opacity .2s, transform .2s;
+  box-shadow:0 10px 30px rgba(0,0,0,.5);
+}
+#toast.show{ opacity:1; transform:translate(-50%,0); }
+#toast.err{ border-color:rgba(255,90,110,.8); color:#ffb3bd; }
+
+/* ================= 窄屏（竖屏手机）：面板改到底部抽屉 ================= */
+@media (max-width:760px){
+  #inspector{
+    left:8px; right:8px; top:auto; bottom:8px; width:auto; max-height:42vh;
+    padding:8px 10px 10px;
+  }
+  #hint{ display:none; }
+  .row{ margin-bottom:5px; }
+  .row button{ height:34px; }
+  #nameBar{ top:58px; left:8px; }
+  #nameBar input{ width:108px; }
+}
+@media (max-height:430px){
+  .tb{ height:34px; padding:0 11px; font-size:13px; }
+  #topbar{ padding:6px 8px; }
+  #nameBar{ top:54px; padding:2px 6px; }
+  #nameBar input{ height:22px; }
+  #inspector{ top:54px; max-height:calc(100% - 64px); padding:8px 8px 10px; }
+  .row{ margin-bottom:4px; }
+  .row button{ height:28px; width:30px; font-size:16px; }
+  .row b{ padding:4px 0; font-size:12px; }
+  .palette i{ width:20px; height:20px; }
+  .acts button{ height:30px; font-size:12px; }
+  #toast{ top:54px; }
+}
+
+/* ================= 透明按钮（与游戏 UI 统一，无彩色按钮） ================= */
+.tb{ background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.28); color:rgba(255,255,255,.90); }
+.tb:active{ transform:scale(.96); background:rgba(255,255,255,.16); border-color:#fff; }
+.tb.primary{ background:rgba(255,255,255,.07); border-color:rgba(255,255,255,.85); color:#fff; }
+.tb.cyan{ background:rgba(255,255,255,.04); border-color:rgba(255,255,255,.5); color:#fff; }
+.tb.gold{ background:rgba(255,255,255,.12); border-color:#fff; color:#fff; font-weight:800; }
+.tb.on{ background:rgba(255,255,255,.12); border-color:#fff; color:#fff; }
+
+/* ================= 手掌模式 ================= */
+#gl.hand{ cursor:grab; }
+#gl.hand:active{ cursor:grabbing; }
+
+/* ================= 导入 JS 解析面板 ================= */
+#importPanel{
+  position:fixed; inset:0; z-index:45;
+  display:flex; align-items:center; justify-content:center;
+  background:rgba(3,6,12,.55); padding:14px;
+}
+#importPanel.hidden{ display:none; }
+.ip-card{
+  width:min(400px,94vw); max-height:82vh; display:flex; flex-direction:column;
+  background:rgba(12,19,34,.97); border:1px solid rgba(255,255,255,.16);
+  border-radius:16px; overflow:hidden; box-shadow:0 18px 50px rgba(0,0,0,.6);
+}
+.ip-head{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:12px 14px; border-bottom:1px solid rgba(255,255,255,.1);
+}
+.ip-head b{ font-size:15px; color:#fff; letter-spacing:.5px; }
+.ip-close{
+  width:32px; height:32px; border-radius:9px; cursor:pointer;
+  border:1px solid rgba(255,255,255,.25); background:rgba(255,255,255,.05); color:#fff; font-size:15px;
+}
+.ip-close:active{ background:rgba(255,255,255,.18); }
+.ip-preview-bar{
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  padding:8px 14px; background:rgba(62,232,255,.10);
+  border-bottom:1px solid rgba(62,232,255,.25);
+  font-size:12px; color:#9fe9ff;
+}
+.ip-preview-bar.hidden{ display:none; }
+.ip-btn{
+  flex:0 0 auto; height:28px; padding:0 10px; border-radius:8px; cursor:pointer;
+  border:1px solid rgba(255,255,255,.35); background:rgba(255,255,255,.06); color:#fff;
+  font-size:12px; font-weight:600; font-family:inherit;
+}
+.ip-btn:active{ background:rgba(255,255,255,.2); }
+#importList{ overflow-y:auto; padding:8px 10px 12px; -webkit-overflow-scrolling:touch; }
+.ip-row{
+  display:flex; align-items:center; gap:8px;
+  padding:9px 10px; margin-bottom:8px; border-radius:11px;
+  border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04);
+}
+.ip-row.on{ border-color:#3ee8ff; background:rgba(62,232,255,.10); }
+.ip-info{ flex:1; min-width:0; }
+.ip-info b{ display:block; font-size:14px; color:#fff; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.ip-info i{ display:block; font-style:normal; font-size:11px; color:#8fa3c4; margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.ip-info em{ font-style:normal; color:#ffb3bd; }
+.ip-acts{ display:flex; gap:6px; flex:0 0 auto; }
+.ip-acts button{
+  height:30px; padding:0 10px; border-radius:8px; cursor:pointer; white-space:nowrap;
+  border:1px solid rgba(255,255,255,.28); background:rgba(255,255,255,.05); color:#e8eefc;
+  font-size:12px; font-weight:700; font-family:inherit;
+}
+.ip-acts button.use{ border-color:#fff; background:rgba(255,255,255,.14); color:#fff; }
+.ip-acts button:active{ transform:scale(.96); }
+.ip-err{ padding:8px 4px 0; font-size:12px; color:#ff9aa8; line-height:1.6; }
+.ip-empty{ padding:18px 6px; text-align:center; font-size:13px; color:#8fa3c4; line-height:1.7; }
