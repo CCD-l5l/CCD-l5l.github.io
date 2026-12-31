@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理员验证码</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #111827, #312e81);
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 430px;
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 32px 24px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: #fef3c7;
+            color: #92400e;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            margin: 0 0 10px;
+            font-size: 26px;
+            color: #111827;
+        }
+
+        .email {
+            margin-bottom: 26px;
+            color: #6b7280;
+            font-size: 15px;
+            word-break: break-all;
+        }
+
+        .code-box {
+            min-height: 96px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            background: #f3f4f6;
+            border: 2px dashed #fcd34d;
+            color: #9ca3af;
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 4px;
+            padding: 18px;
+            margin-bottom: 18px;
+            user-select: all;
+        }
+
+        .code-box.has-code {
+            color: #b45309;
+            background: #fffbeb;
+            border-style: solid;
+            border-color: #f59e0b;
+        }
+
+        .copy-btn {
+            width: 100%;
+            border: none;
+            border-radius: 12px;
+            padding: 14px;
+            background: #d97706;
+            color: #ffffff;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        .copy-btn:disabled {
+            background: #d1d5db;
+            cursor: not-allowed;
+        }
+
+        .tip {
+            margin-top: 16px;
+            color: #9ca3af;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .status {
+            margin-top: 14px;
+            min-height: 22px;
+            font-size: 14px;
+            color: #16a34a;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="badge">管理员</div>
+        <h1>管理员验证码</h1>
+        <div class="email" id="emailText">正在读取邮箱信息……</div>
+
+        <div class="code-box" id="codeBox">暂无验证码</div>
+
+        <button class="copy-btn" id="copyBtn" disabled>复制验证码</button>
+
+        <div class="status" id="statusText"></div>
+
+        <div class="tip">
+            管理员验证码由 Python 程序生成后显示在这里。<br>
+            如果页面显示“暂无验证码”，说明当前还没有生成验证码。
+        </div>
+    </div>
+
+    <script>
+        // 从网址中读取邮箱，例如：
+        // Administrator.html?email=admin@example.com
+        function getEmail() {
+            const params = new URLSearchParams(window.location.search);
+            return params.get("email") || "";
+        }
+
+        // 从网址中读取验证码，例如：
+        // Administrator.html?email=admin@example.com&code=123456
+        function getCode() {
+            const params = new URLSearchParams(window.location.search);
+            return params.get("code") || "";
+        }
+
+        const emailText = document.getElementById("emailText");
+        const codeBox = document.getElementById("codeBox");
+        const copyBtn = document.getElementById("copyBtn");
+        const statusText = document.getElementById("statusText");
+
+        const email = getEmail();
+        const code = getCode();
+
+        if (email) {
+            emailText.textContent = "验证邮箱：" + email;
+        } else {
+            emailText.textContent = "未获取到邮箱信息";
+        }
+
+        if (code) {
+            codeBox.textContent = code;
+            codeBox.classList.add("has-code");
+            copyBtn.disabled = false;
+        } else {
+            codeBox.textContent = "暂无验证码";
+            codeBox.classList.remove("has-code");
+            copyBtn.disabled = true;
+        }
+
+        copyBtn.addEventListener("click", async function () {
+            const currentCode = getCode();
+
+            if (!currentCode) {
+                statusText.textContent = "当前没有可复制的验证码";
+                return;
+            }
+
+            try {
+                await navigator.clipboard.writeText(currentCode);
+                statusText.textContent = "验证码已复制";
+            } catch (error) {
+                prompt("请手动复制验证码：", currentCode);
+            }
+        });
+    </script>
+</body>
+</html>
